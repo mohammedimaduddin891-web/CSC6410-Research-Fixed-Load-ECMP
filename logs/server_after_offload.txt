@@ -1,0 +1,13 @@
+-----------------------------------------------------------
+Server listening on 5201
+-----------------------------------------------------------
+Accepted connection from 10.0.0.2, port 38286
+[  5] local 10.3.0.2 port 5201 connected to 10.0.0.2 port 41011
+[ ID] Interval           Transfer     Bitrate         Jitter    Lost/Total Datagrams
+[  5]   0.00-1.00   sec   117 KBytes   961 Kbits/sec  2.140 ms  0/83 (0%)  
+[  5]   1.00-2.00   sec   122 KBytes   996 Kbits/sec  0.906 ms  0/86 (0%)  
+[  5]   2.00-3.00   sec   122 KBytes   996 Kbits/sec  1.208 ms  0/86 (0%)  
+[  5]   3.00-3.05   sec  5.66 KBytes   922 Kbits/sec  1.185 ms  0/4 (0%)  
+- - - - - - - - - - - - - - - - - - - - - - - - -
+[ ID] Interval           Transfer     Bitrate         Jitter    Lost/Total Datagrams
+[  5]   0.00-3.05   sec   366 KBytes   984 Kbits/sec  1.185 ms  0/259 (0%)  receiver

@@ -1,0 +1,13 @@
+tcpdump: listening on h300-eth0, link-type EN10MB (Ethernet), snapshot length 262144 bytes
+08:23:07.265445 IP (tos 0x0, ttl 64, id 18354, offset 0, flags [DF], proto TCP (6), length 60)
+    10.0.0.2.58890 > 10.3.0.2.5201: Flags [S], cksum 0x1435 (incorrect -> 0xb6a5), seq 3145984171, win 64240, options [mss 1460,sackOK,TS val 3901619014 ecr 0,nop,wscale 10], length 0
+08:23:08.285829 IP (tos 0x0, ttl 64, id 18355, offset 0, flags [DF], proto TCP (6), length 60)
+    10.0.0.2.58890 > 10.3.0.2.5201: Flags [S], cksum 0x1435 (incorrect -> 0xb2a7), seq 3145984171, win 64240, options [mss 1460,sackOK,TS val 3901620036 ecr 0,nop,wscale 10], length 0
+08:23:09.312433 IP (tos 0x0, ttl 64, id 18356, offset 0, flags [DF], proto TCP (6), length 60)
+    10.0.0.2.58890 > 10.3.0.2.5201: Flags [S], cksum 0x1435 (incorrect -> 0xaea7), seq 3145984171, win 64240, options [mss 1460,sackOK,TS val 3901621060 ecr 0,nop,wscale 10], length 0
+08:23:10.334144 IP (tos 0x0, ttl 64, id 18357, offset 0, flags [DF], proto TCP (6), length 60)
+    10.0.0.2.58890 > 10.3.0.2.5201: Flags [S], cksum 0x1435 (incorrect -> 0xaaa7), seq 3145984171, win 64240, options [mss 1460,sackOK,TS val 3901622084 ecr 0,nop,wscale 10], length 0
+
+4 packets captured
+4 packets received by filter
+0 packets dropped by kernel

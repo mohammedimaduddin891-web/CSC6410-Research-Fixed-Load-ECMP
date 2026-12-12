@@ -1,0 +1,733 @@
+Script started on 2026-12-12 08:06:54+00:00 [TERM="xterm" TTY="/dev/pts/0" COLUMNS="120" LINES="41"]
+# cd /work/RESEARCH_ECMP
+
+export MN_SWITCH=ovs,datapath=user
+
+mn -c
+
+python3 fattree_ecmp.py --hash# # # # *** Removing excess controllers/ofprotocols/ofdatapaths/pings/noxes
+killall controller ofprotocol ofdatapath ping nox_corelt-nox_core ovs-openflowd ovs-controllerovs-testcontroller udpbwtest mnexec ivs ryu-manager 2> /dev/null
+killall -9 controller ofprotocol ofdatapath ping nox_corelt-nox_core ovs-openflowd ovs-controllerovs-testcontroller udpbwtest mnexec ivs ryu-manager 2> /dev/null
+pkill -9 -f "sudo mnexec"
+*** Removing junk from /tmp
+rm -f /tmp/vconn* /tmp/vlogs* /tmp/*.out /tmp/*.log
+*** Removing old X11 tunnels
+*** Removing excess kernel datapaths
+ps ax | egrep -o 'dp[0-9]+' | sed 's/dp/nl:/'
+***  Removing OVS datapaths
+ovs-vsctl --timeout=1 list-br
+ovs-vsctl --timeout=1 list-br
+*** Removing all links of the pattern foo-ethX
+ip link show | egrep -o '([-_.[:alnum:]]+-eth[[:digit:]]+)'
+ip link show
+*** Killing stale mininet node processes
+pkill -9 -f mininet:
+*** Shutting down stale tunnels
+pkill -9 -f Tunnel=Ethernet
+pkill -9 -f .ssh/mn
+rm -f ~/.ssh/mn/*
+*** Cleanup complete.
+# # 
+*** Error setting resource limits. Mininet's performance may be affected.
+*** Creating network
+*** Adding hosts:
+h000 h001 h010 h011 h100 h101 h110 h111 h200 h201 h210 h211 h300 h301 h310 h311 
+*** Adding switches:
+a00 a01 a10 a11 a20 a21 a30 a31 c00 c01 c10 c11 e00 e01 e10 e11 e20 e21 e30 e31 
+*** Adding links:
+(a00, c00) (a00, c01) (a01, c10) (a01, c11) (a10, c00) (a10, c01) (a11, c10) (a11, c11) (a20, c00) (a20, c01) (a21, c10) (a21, c11) (a30, c00) (a30, c01) (a31, c10) (a31, c11) (e00, a00) (e00, a01) (e01, a00) (e01, a01) (e10, a10) (e10, a11) (e11, a10) (e11, a11) (e20, a20) (e20, a21) (e21, a20) (e21, a21) (e30, a30) (e30, a31) (e31, a30) (e31, a31) (h000, e00) (h001, e00) (h010, e01) (h011, e01) (h100, e10) (h101, e10) (h110, e11) (h111, e11) (h200, e20) (h201, e20) (h210, e21) (h211, e21) (h300, e30) (h301, e30) (h310, e31) (h311, e31) 
+*** Configuring hosts
+h000 h001 h010 h011 h100 h101 h110 h111 h200 h201 h210 h211 h300 h301 h310 h311 
+*** Starting controller
+
+*** Starting 20 switches
+a00 a01 a10 a11 a20 a21 a30 a31 c00 c01 c10 c11 e00 e01 e10 e11 e20 e21 e30 e31 ...
+*** Switch type (MN_SWITCH): ovs,datapath=user
+*** Open vSwitch version: ovs-vsctl (Open vSwitch) 2.17.12
+*** Core links leaving pod 0 (read these counters):
+      a00-eth3  ->  c00
+      a00-eth4  ->  c01
+      a01-eth3  ->  c10
+      a01-eth4  ->  c11
+*** Try: pingall | h000 ping -c 3 10.3.0.2 | sh ovs-ofctl -O OpenFlow13 dump-ports a00
+*** Starting CLI:
+mininet> nodes
+available nodes are: 
+a00 a01 a10 a11 a20 a21 a30 a31 c00 c01 c10 c11 e00 e01 e10 e11 e20 e21 e30 e31 h000 h001 h010 h011 h100 h101 h110 h111 h200 h201 h210 h211 h300 h301 h310 h311
+mininet> net
+h000 h000-eth0:e00-eth1
+h001 h001-eth0:e00-eth2
+h010 h010-eth0:e01-eth1
+h011 h011-eth0:e01-eth2
+h100 h100-eth0:e10-eth1
+h101 h101-eth0:e10-eth2
+h110 h110-eth0:e11-eth1
+h111 h111-eth0:e11-eth2
+h200 h200-eth0:e20-eth1
+h201 h201-eth0:e20-eth2
+h210 h210-eth0:e21-eth1
+h211 h211-eth0:e21-eth2
+h300 h300-eth0:e30-eth1
+h301 h301-eth0:e30-eth2
+h310 h310-eth0:e31-eth1
+h311 h311-eth0:e31-eth2
+a00 lo:  a00-eth1:e00-eth3 a00-eth2:e01-eth3 a00-eth3:c00-eth1 a00-eth4:c01-eth1
+a01 lo:  a01-eth1:e00-eth4 a01-eth2:e01-eth4 a01-eth3:c10-eth1 a01-eth4:c11-eth1
+a10 lo:  a10-eth1:e10-eth3 a10-eth2:e11-eth3 a10-eth3:c00-eth2 a10-eth4:c01-eth2
+a11 lo:  a11-eth1:e10-eth4 a11-eth2:e11-eth4 a11-eth3:c10-eth2 a11-eth4:c11-eth2
+a20 lo:  a20-eth1:e20-eth3 a20-eth2:e21-eth3 a20-eth3:c00-eth3 a20-eth4:c01-eth3
+a21 lo:  a21-eth1:e20-eth4 a21-eth2:e21-eth4 a21-eth3:c10-eth3 a21-eth4:c11-eth3
+a30 lo:  a30-eth1:e30-eth3 a30-eth2:e31-eth3 a30-eth3:c00-eth4 a30-eth4:c01-eth4
+a31 lo:  a31-eth1:e30-eth4 a31-eth2:e31-eth4 a31-eth3:c10-eth4 a31-eth4:c11-eth4
+c00 lo:  c00-eth1:a00-eth3 c00-eth2:a10-eth3 c00-eth3:a20-eth3 c00-eth4:a30-eth3
+c01 lo:  c01-eth1:a00-eth4 c01-eth2:a10-eth4 c01-eth3:a20-eth4 c01-eth4:a30-eth4
+c10 lo:  c10-eth1:a01-eth3 c10-eth2:a11-eth3 c10-eth3:a21-eth3 c10-eth4:a31-eth3
+c11 lo:  c11-eth1:a01-eth4 c11-eth2:a11-eth4 c11-eth3:a21-eth4 c11-eth4:a31-eth4
+e00 lo:  e00-eth1:h000-eth0 e00-eth2:h001-eth0 e00-eth3:a00-eth1 e00-eth4:a01-eth1
+e01 lo:  e01-eth1:h010-eth0 e01-eth2:h011-eth0 e01-eth3:a00-eth2 e01-eth4:a01-eth2
+e10 lo:  e10-eth1:h100-eth0 e10-eth2:h101-eth0 e10-eth3:a10-eth1 e10-eth4:a11-eth1
+e11 lo:  e11-eth1:h110-eth0 e11-eth2:h111-eth0 e11-eth3:a10-eth2 e11-eth4:a11-eth2
+e20 lo:  e20-eth1:h200-eth0 e20-eth2:h201-eth0 e20-eth3:a20-eth1 e20-eth4:a21-eth1
+e21 lo:  e21-eth1:h210-eth0 e21-eth2:h211-eth0 e21-eth3:a20-eth2 e21-eth4:a21-eth2
+e30 lo:  e30-eth1:h300-eth0 e30-eth2:h301-eth0 e30-eth3:a30-eth1 e30-eth4:a31-eth1
+e31 lo:  e31-eth1:h310-eth0 e31-eth2:h311-eth0 e31-eth3:a30-eth2 e31-eth4:a31-eth2
+mininet> pingall
+*** Ping: testing ping reachability
+h000 -> h001 h010 h011 h100 h101 h110 h111 h200 h201 h210 h211 h300 h301 h310 h311 
+h001 -> h000 h010 h011 h100 h101 h110 h111 h200 h201 h210 h211 h300 h301 h310 h311 
+h010 -> h000 h001 h011 h100 h101 h110 h111 h200 h201 h210 h211 h300 h301 h310 h311 
+h011 -> h000 h001 h010 h100 h101 h110 h111 h200 h201 h210 h211 h300 h301 h310 h311 
+h100 -> h000 h001 h010 h011 h101 h110 h111 h200 h201 h210 h211 h300 h301 h310 h311 
+h101 -> h000 h001 h010 h011 h100 h110 h111 h200 h201 h210 h211 h300 h301 h310 h311 
+h110 -> h000 h001 h010 h011 h100 h101 h111 h200 h201 h210 h211 h300 h301 h310 h311 
+h111 -> h000 h001 h010 h011 h100 h101 h110 h200 h201 h210 h211 h300 h301 h310 h311 
+h200 -> h000 h001 h010 h011 h100 h101 h110 h111 h201 h210 h211 h300 h301 h310 h311 
+h201 -> h000 h001 h010 h011 h100 h101 h110 h111 h200 h210 h211 h300 h301 h310 h311 
+h210 -> h000 h001 h010 h011 h100 h101 h110 h111 h200 h201 h211 h300 h301 h310 h311 
+h211 -> h000 h001 h010 h011 h100 h101 h110 h111 h200 h201 h210 h300 h301 h310 h311 
+h300 -> h000 h001 h010 h011 h100 h101 h110 h111 h200 h201 h210 h211 h301 h310 h311 
+h301 -> h000 h001 h010 h011 h100 h101 h110 h111 h200 h201 h210 h211 h300 h310 h311 
+h310 -> h000 h001 h010 h011 h100 h101 h110 h111 h200 h201 h210 h211 h300 h301 h311 
+h311 -> h000 h001 h010 h011 h100 h101 h110 h111 h200 h201 h210 h211 h300 h301 h310 
+*** Results: 0% dropped (240/240 received)
+mininet> h000 ping -c 5 10.3.0.2
+PING 10.3.0.2 (10.3.0.2) 56(84) bytes of data.
+64 bytes from 10.3.0.2: icmp_seq=1 ttl=64 time=7.31 ms
+64 bytes from 10.3.0.2: icmp_seq=2 ttl=64 time=4.38 ms
+64 bytes from 10.3.0.2: icmp_seq=3 ttl=64 time=7.75 ms
+64 bytes from 10.3.0.2: icmp_seq=4 ttl=64 time=5.39 ms
+64 bytes from 10.3.0.2: icmp_seq=5 ttl=64 time=5.22 ms
+
+--- 10.3.0.2 ping statistics ---
+5 packets transmitted, 5 received, 0% packet loss, time 4007ms
+rtt min/avg/max/mdev = 4.383/6.008/7.748/1.293 ms
+mininet> sh ovs-ofctl -O OpenFlow15 dump-groups e00
+OFPST_GROUP_DESC reply (OF1.5) (xid=0x2):
+ group_id=1,type=select,selection_method=hash,selection_method_param=7,fields(ip_src,ip_dst,tcp_src,tcp_dst,udp_src,udp_dst),bucket=bucket_id:0,actions=output:"e00-eth3",bucket=bucket_id:1,actions=output:"e00-eth4"
+mininet> sh ovs-ofctl -O OpenFlow15 dump-groups a00
+OFPST_GROUP_DESC reply (OF1.5) (xid=0x2):
+ group_id=1,type=select,selection_method=hash,selection_method_param=5,fields(ip_src,ip_dst,tcp_src,tcp_dst,udp_src,udp_dst),bucket=bucket_id:0,actions=output:"a00-eth3",bucket=bucket_id:1,actions=output:"a00-eth4"
+mininet> sh ovs-ofctl -O OpenFlow15 dump-groups a01
+OFPST_GROUP_DESC reply (OF1.5) (xid=0x2):
+ group_id=1,type=select,selection_method=hash,selection_method_param=6,fields(ip_src,ip_dst,tcp_src,tcp_dst,udp_src,udp_dst),bucket=bucket_id:0,actions=output:"a01-eth3",bucket=bucket_id:1,actions=output:"a01-eth4"
+mininet> py exec(open('/work/RESEARCH_ECMP/research_ecmp_measure.py').read(), dict(net=net, __name__='__main__', MODE='hashcheck'))
+Saving to /work/RESEARCH_ECMP/results/hashcheck_20261212T080955237560Z
+OFPST_GROUP_DESC reply (OF1.5) (xid=0x2):
+ group_id=1,type=select,selection_method=hash,selection_method_param=7,fields(ip_src,ip_dst,tcp_src,tcp_dst,udp_src,udp_dst),bucket=bucket_id:0,actions=output:3,bucket=bucket_id:1,actions=output:4
+OFPST_GROUP_DESC reply (OF1.5) (xid=0x2):
+ group_id=1,type=select,selection_method=hash,selection_method_param=5,fields(ip_src,ip_dst,tcp_src,tcp_dst,udp_src,udp_dst),bucket=bucket_id:0,actions=output:3,bucket=bucket_id:1,actions=output:4
+OFPST_GROUP_DESC reply (OF1.5) (xid=0x2):
+ group_id=1,type=select,selection_method=hash,selection_method_param=6,fields(ip_src,ip_dst,tcp_src,tcp_dst,udp_src,udp_dst),bucket=bucket_id:0,actions=output:3,bucket=bucket_id:1,actions=output:4
+STOPPED: Command '['mnexec', '-da', '185', 'iperf3', '-c', '10.3.0.2', '-u', '-P', '1', '-b', '1000000', '-l', '1200', '-t', '3', '-i', '1', '-p', '5201', '-J', '--cport', '41001']' timed out after 28 seconds. Raw evidence retained in /work/RESEARCH_ECMP/results/hashcheck_20261212T080955237560Z
+Command '['mnexec', '-da', '185', 'iperf3', '-c', '10.3.0.2', '-u', '-P', '1', '-b', '1000000', '-l', '1200', '-t', '3', '-i', '1', '-p', '5201', '-J', '--cport', '41001']' timed out after 28 seconds
+mininet> py exec(open('/work/RESEARCH_ECMP/research_ecmp_measure.py').read(), dict(net=net, __name__='__main__', MODE='pilot'))
+Saving to /work/RESEARCH_ECMP/results/pilot_20261212T081043866025Z
+OFPST_GROUP_DESC reply (OF1.5) (xid=0x2):
+ group_id=1,type=select,selection_method=hash,selection_method_param=7,fields(ip_src,ip_dst,tcp_src,tcp_dst,udp_src,udp_dst),bucket=bucket_id:0,actions=output:3,bucket=bucket_id:1,actions=output:4
+OFPST_GROUP_DESC reply (OF1.5) (xid=0x2):
+ group_id=1,type=select,selection_method=hash,selection_method_param=5,fields(ip_src,ip_dst,tcp_src,tcp_dst,udp_src,udp_dst),bucket=bucket_id:0,actions=output:3,bucket=bucket_id:1,actions=output:4
+OFPST_GROUP_DESC reply (OF1.5) (xid=0x2):
+ group_id=1,type=select,selection_method=hash,selection_method_param=6,fields(ip_src,ip_dst,tcp_src,tcp_dst,udp_src,udp_dst),bucket=bucket_id:0,actions=output:3,bucket=bucket_id:1,actions=output:4
+STOPPED: Command '['mnexec', '-da', '185', 'iperf3', '-c', '10.3.0.2', '-u', '-P', '4', '-b', '8000000', '-l', '1200', '-t', '20', '-i', '1', '-p', '5201', '-J']' timed out after 45 seconds. Raw evidence retained in /work/RESEARCH_ECMP/results/pilot_20261212T081043866025Z
+Command '['mnexec', '-da', '185', 'iperf3', '-c', '10.3.0.2', '-u', '-P', '4', '-b', '8000000', '-l', '1200', '-t', '20', '-i', '1', '-p', '5201', '-J']' timed out after 45 seconds
+mininet> clear
+*** Unknown command: clear
+mininet> cls
+*** Unknown command: cls
+mininet> sh clear
+[H[2J[3Jmininet> h000 ip -br addr
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+h000-eth0@if73   UP             10.0.0.2/8 fe80::200:ff:fe00:1/64 
+mininet> h300 ip -br addr
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+h300-eth0@if85   UP             10.3.0.2/8 fe80::200:ff:fe00:d/64 
+mininet> h300 ss -lntp
+State Recv-Q Send-Q Local Address:Port Peer Address:PortProcess
+mininet> sh ovs-vsctl get Bridge e00 datapath_type
+netdev
+mininet> sh mkdir -p /work/RESEARCH_ECMP/logs/debug[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[Ksh clear
+[H[2J[3Jmininet> sh mkdir -p /work/RESEARCH_ECMP/logs/debug
+mininet> h300 timeout 90s iperf3 -s -1 -p 5201 > /work/RESEARCH_ECMP/logs/debug/server_test.txt 2>&1 &
+mininet> sh sleep 1
+mininet> h300 ss -lntp
+State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess
+LISTEN 0      4096               *:5201            *:*    users:(("iperf3",pid=1141,fd=3))
+mininet> h000 timeout -s INT 30s tcpdump -l -i h000-eth0 -nn -vv 'tcp port 5201 or udp port 5201' > /work/RESEARCH_ECMP/logs/debug/sender_tcp.txt 2>&1 &
+mininet> h300 timeout -s INT 30s tcpdump -l -i h300-eth0 -nn -vv 'tcp port 5201 or udp port 5201' > /work/RESEARCH_ECMP/logs/debug/receiver_tcp.txt 2>&1 &
+mininet> sh sleep 1
+mininet> h000 timeout 12s iperf3 -c 10.3.0.2 -u -b 1M -t 3 -p 5201 --connect-timeout 4000 --cport 41011 2>&1 | tee /work/RESEARCH_ECMP/logs/debug/client_test.txt
+iperf3: error - unable to send control message: Bad file descriptor
+mininet> sh sleep 30
+sh cat /work/RESEARCH_ECMP/logs/debug/client_test.txt^?^?^?^?^?^?^?^?^?^?^?^?^?^?^?^?^?^?^?^[[A^[[A^[[A^[[B^[[3~^[[3~^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[C^[[C^[[C^[[C
+mininet> sh cat /work/RESEARCH_ECMP/logs/debug/client_test.txt[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[C[C[C[C[C[C[C[C[C[C[C[Csleep 30[K[C[C[C[C[C[C[C[C[Ch000 timeout 12s iperf3 -c 10.3.0.2 -u -b 1M -t 3 -p 5201 --connect-timeout 4000 --cport 41011 2>&1 | tee /work/RESEARCH_ECMP/logs/debug/client_test.txt[A[C[C[C[C[C[C[C[C[Csh sleep 1[K
+[K[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Ch000 timeout 12s iperf3 -c 10.3.0.2 -u -b 1M -t 3 -p 5201 --connect-timeout 4000 --cport 41011 2>&1 | tee /work/RESEARCH_ECMP/logs/debug/client_test.txt[C[C[C[C
+iperf3: error - unable to send control message: Bad file descriptor
+mininet> c[Ksh [K[K[Ksh cat /work/RESEARCH_ECMP/logs/debug/client_test.txt
+iperf3: error - unable to send control message: Bad file descriptor
+mininet> sh cat /work/RESEARCH_ECMP/logs/debug/server_test.txt
+mininet> sh cat /work/RESEARCH_ECMP/logs/debug/sender_tcp.txt
+tcpdump: listening on h000-eth0, link-type EN10MB (Ethernet), snapshot length 262144 bytes
+08:23:07.263328 IP (tos 0x0, ttl 64, id 18354, offset 0, flags [DF], proto TCP (6), length 60)
+    10.0.0.2.58890 > 10.3.0.2.5201: Flags [S], cksum 0x1435 (incorrect -> 0xb6a5), seq 3145984171, win 64240, options [mss 1460,sackOK,TS val 3901619014 ecr 0,nop,wscale 10], length 0
+08:23:08.284527 IP (tos 0x0, ttl 64, id 18355, offset 0, flags [DF], proto TCP (6), length 60)
+    10.0.0.2.58890 > 10.3.0.2.5201: Flags [S], cksum 0x1435 (incorrect -> 0xb2a7), seq 3145984171, win 64240, options [mss 1460,sackOK,TS val 3901620036 ecr 0,nop,wscale 10], length 0
+08:23:09.308562 IP (tos 0x0, ttl 64, id 18356, offset 0, flags [DF], proto TCP (6), length 60)
+    10.0.0.2.58890 > 10.3.0.2.5201: Flags [S], cksum 0x1435 (incorrect -> 0xaea7), seq 3145984171, win 64240, options [mss 1460,sackOK,TS val 3901621060 ecr 0,nop,wscale 10], length 0
+08:23:10.332521 IP (tos 0x0, ttl 64, id 18357, offset 0, flags [DF], proto TCP (6), length 60)
+    10.0.0.2.58890 > 10.3.0.2.5201: Flags [S], cksum 0x1435 (incorrect -> 0xaaa7), seq 3145984171, win 64240, options [mss 1460,sackOK,TS val 3901622084 ecr 0,nop,wscale 10], length 0
+
+4 packets captured
+4 packets received by filter
+0 packets dropped by kernel
+mininet> sh cat /work/RESEARCH_ECMP/logs/debug/receiver_tcp.txt
+tcpdump: listening on h300-eth0, link-type EN10MB (Ethernet), snapshot length 262144 bytes
+08:23:07.265445 IP (tos 0x0, ttl 64, id 18354, offset 0, flags [DF], proto TCP (6), length 60)
+    10.0.0.2.58890 > 10.3.0.2.5201: Flags [S], cksum 0x1435 (incorrect -> 0xb6a5), seq 3145984171, win 64240, options [mss 1460,sackOK,TS val 3901619014 ecr 0,nop,wscale 10], length 0
+08:23:08.285829 IP (tos 0x0, ttl 64, id 18355, offset 0, flags [DF], proto TCP (6), length 60)
+    10.0.0.2.58890 > 10.3.0.2.5201: Flags [S], cksum 0x1435 (incorrect -> 0xb2a7), seq 3145984171, win 64240, options [mss 1460,sackOK,TS val 3901620036 ecr 0,nop,wscale 10], length 0
+08:23:09.312433 IP (tos 0x0, ttl 64, id 18356, offset 0, flags [DF], proto TCP (6), length 60)
+    10.0.0.2.58890 > 10.3.0.2.5201: Flags [S], cksum 0x1435 (incorrect -> 0xaea7), seq 3145984171, win 64240, options [mss 1460,sackOK,TS val 3901621060 ecr 0,nop,wscale 10], length 0
+08:23:10.334144 IP (tos 0x0, ttl 64, id 18357, offset 0, flags [DF], proto TCP (6), length 60)
+    10.0.0.2.58890 > 10.3.0.2.5201: Flags [S], cksum 0x1435 (incorrect -> 0xaaa7), seq 3145984171, win 64240, options [mss 1460,sackOK,TS val 3901622084 ecr 0,nop,wscale 10], length 0
+
+4 packets captured
+4 packets received by filter
+0 packets dropped by kernel
+mininet> sh clear
+[H[2J[3Jmininet> sh command -v ethtool
+/usr/sbin/ethtool
+mininet> h000 ethtool -k h000-eth0 | tee /work/RESEARCH_ECMP/logs/debug/offload_sender_before.txt
+Features for h000-eth0:
+rx-checksumming: on
+tx-checksumming: on
+	tx-checksum-ipv4: off [fixed]
+	tx-checksum-ip-generic: on
+	tx-checksum-ipv6: off [fixed]
+	tx-checksum-fcoe-crc: off [fixed]
+	tx-checksum-sctp: on
+scatter-gather: on
+	tx-scatter-gather: on
+	tx-scatter-gather-fraglist: on
+tcp-segmentation-offload: on
+	tx-tcp-segmentation: on
+	tx-tcp-ecn-segmentation: on
+	tx-tcp-mangleid-segmentation: on
+	tx-tcp6-segmentation: on
+	tx-tcp-accecn-segmentation: on
+generic-segmentation-offload: on
+generic-receive-offload: off
+large-receive-offload: off [fixed]
+rx-vlan-offload: on
+tx-vlan-offload: on
+ntuple-filters: off [fixed]
+receive-hashing: off [fixed]
+highdma: on
+rx-vlan-filter: off [fixed]
+vlan-challenged: off [fixed]
+tx-gso-robust: off [fixed]
+tx-fcoe-segmentation: off [fixed]
+tx-gre-segmentation: on
+tx-gre-csum-segmentation: on
+tx-ipxip4-segmentation: on
+tx-ipxip6-segmentation: on
+tx-udp_tnl-segmentation: on
+tx-udp_tnl-csum-segmentation: on
+tx-gso-partial: off [fixed]
+tx-tunnel-remcsum-segmentation: off [fixed]
+tx-sctp-segmentation: on
+tx-esp-segmentation: off [fixed]
+tx-udp-segmentation: on
+tx-gso-list: on
+tx-nocache-copy: off
+loopback: off [fixed]
+rx-fcs: off [fixed]
+rx-all: off [fixed]
+tx-vlan-stag-hw-insert: on
+rx-vlan-stag-hw-parse: on
+rx-vlan-stag-filter: off [fixed]
+l2-fwd-offload: off [fixed]
+hw-tc-offload: off [fixed]
+esp-hw-offload: off [fixed]
+esp-tx-csum-hw-offload: off [fixed]
+rx-udp_tunnel-port-offload: off [fixed]
+tls-hw-tx-offload: off [fixed]
+tls-hw-rx-offload: off [fixed]
+rx-gro-hw: off [fixed]
+tls-hw-record: off [fixed]
+rx-gro-list: off
+macsec-hw-offload: off [fixed]
+rx-udp-gro-forwarding: off
+hsr-tag-ins-offload: off [fixed]
+hsr-tag-rm-offload: off [fixed]
+hsr-fwd-offload: off [fixed]
+hsr-dup-offload: off [fixed]
+mininet> h300 ethtool -k h300-eth0 | tee /work/RESEARCH_ECMP/logs/debug/offload_receiver_before.txt
+Features for h300-eth0:
+rx-checksumming: on
+tx-checksumming: on
+	tx-checksum-ipv4: off [fixed]
+	tx-checksum-ip-generic: on
+	tx-checksum-ipv6: off [fixed]
+	tx-checksum-fcoe-crc: off [fixed]
+	tx-checksum-sctp: on
+scatter-gather: on
+	tx-scatter-gather: on
+	tx-scatter-gather-fraglist: on
+tcp-segmentation-offload: on
+	tx-tcp-segmentation: on
+	tx-tcp-ecn-segmentation: on
+	tx-tcp-mangleid-segmentation: on
+	tx-tcp6-segmentation: on
+	tx-tcp-accecn-segmentation: on
+generic-segmentation-offload: on
+generic-receive-offload: off
+large-receive-offload: off [fixed]
+rx-vlan-offload: on
+tx-vlan-offload: on
+ntuple-filters: off [fixed]
+receive-hashing: off [fixed]
+highdma: on
+rx-vlan-filter: off [fixed]
+vlan-challenged: off [fixed]
+tx-gso-robust: off [fixed]
+tx-fcoe-segmentation: off [fixed]
+tx-gre-segmentation: on
+tx-gre-csum-segmentation: on
+tx-ipxip4-segmentation: on
+tx-ipxip6-segmentation: on
+tx-udp_tnl-segmentation: on
+tx-udp_tnl-csum-segmentation: on
+tx-gso-partial: off [fixed]
+tx-tunnel-remcsum-segmentation: off [fixed]
+tx-sctp-segmentation: on
+tx-esp-segmentation: off [fixed]
+tx-udp-segmentation: on
+tx-gso-list: on
+tx-nocache-copy: off
+loopback: off [fixed]
+rx-fcs: off [fixed]
+rx-all: off [fixed]
+tx-vlan-stag-hw-insert: on
+rx-vlan-stag-hw-parse: on
+rx-vlan-stag-filter: off [fixed]
+l2-fwd-offload: off [fixed]
+hw-tc-offload: off [fixed]
+esp-hw-offload: off [fixed]
+esp-tx-csum-hw-offload: off [fixed]
+rx-udp_tunnel-port-offload: off [fixed]
+tls-hw-tx-offload: off [fixed]
+tls-hw-rx-offload: off [fixed]
+rx-gro-hw: off [fixed]
+tls-hw-record: off [fixed]
+rx-gro-list: off
+macsec-hw-offload: off [fixed]
+rx-udp-gro-forwarding: off
+hsr-tag-ins-offload: off [fixed]
+hsr-tag-rm-offload: off [fixed]
+hsr-fwd-offload: off [fixed]
+hsr-dup-offload: off [fixed]
+mininet> h000 ethtool -K h000-eth0 tx off tso off gso off gro off
+Actual changes:
+tx-checksum-ip-generic: off
+tx-generic-segmentation: off
+tx-tcp-segmentation: off
+tx-tcp-ecn-segmentation: off
+tx-tcp-mangleid-segmentation: off
+tx-tcp6-segmentation: off
+tx-udp-segmentation: off [not requested]
+tx-tcp-accecn-segmentation: off
+tx-checksum-sctp: off
+mininet> h300 ethtool -K h300-eth0 tx off tso off gso off gro off
+Actual changes:
+tx-checksum-ip-generic: off
+tx-generic-segmentation: off
+tx-tcp-segmentation: off
+tx-tcp-ecn-segmentation: off
+tx-tcp-mangleid-segmentation: off
+tx-tcp6-segmentation: off
+tx-udp-segmentation: off [not requested]
+tx-tcp-accecn-segmentation: off
+tx-checksum-sctp: off
+mininet> h000 ethtool -k h000-eth0 | tee /work/RESEARCH_ECMP/logs/debug/offload_sender_after.txt
+Features for h000-eth0:
+rx-checksumming: on
+tx-checksumming: off
+	tx-checksum-ipv4: off [fixed]
+	tx-checksum-ip-generic: off
+	tx-checksum-ipv6: off [fixed]
+	tx-checksum-fcoe-crc: off [fixed]
+	tx-checksum-sctp: off
+scatter-gather: on
+	tx-scatter-gather: on
+	tx-scatter-gather-fraglist: on
+tcp-segmentation-offload: off
+	tx-tcp-segmentation: off
+	tx-tcp-ecn-segmentation: off
+	tx-tcp-mangleid-segmentation: off
+	tx-tcp6-segmentation: off
+	tx-tcp-accecn-segmentation: off
+generic-segmentation-offload: off
+generic-receive-offload: off
+large-receive-offload: off [fixed]
+rx-vlan-offload: on
+tx-vlan-offload: on
+ntuple-filters: off [fixed]
+receive-hashing: off [fixed]
+highdma: on
+rx-vlan-filter: off [fixed]
+vlan-challenged: off [fixed]
+tx-gso-robust: off [fixed]
+tx-fcoe-segmentation: off [fixed]
+tx-gre-segmentation: on
+tx-gre-csum-segmentation: on
+tx-ipxip4-segmentation: on
+tx-ipxip6-segmentation: on
+tx-udp_tnl-segmentation: on
+tx-udp_tnl-csum-segmentation: on
+tx-gso-partial: off [fixed]
+tx-tunnel-remcsum-segmentation: off [fixed]
+tx-sctp-segmentation: on
+tx-esp-segmentation: off [fixed]
+tx-udp-segmentation: off [requested on]
+tx-gso-list: on
+tx-nocache-copy: off
+loopback: off [fixed]
+rx-fcs: off [fixed]
+rx-all: off [fixed]
+tx-vlan-stag-hw-insert: on
+rx-vlan-stag-hw-parse: on
+rx-vlan-stag-filter: off [fixed]
+l2-fwd-offload: off [fixed]
+hw-tc-offload: off [fixed]
+esp-hw-offload: off [fixed]
+esp-tx-csum-hw-offload: off [fixed]
+rx-udp_tunnel-port-offload: off [fixed]
+tls-hw-tx-offload: off [fixed]
+tls-hw-rx-offload: off [fixed]
+rx-gro-hw: off [fixed]
+tls-hw-record: off [fixed]
+rx-gro-list: off
+macsec-hw-offload: off [fixed]
+rx-udp-gro-forwarding: off
+hsr-tag-ins-offload: off [fixed]
+hsr-tag-rm-offload: off [fixed]
+hsr-fwd-offload: off [fixed]
+hsr-dup-offload: off [fixed]
+mininet> h300 ethtool -k h300-eth0 | tee /work/RESEARCH_ECMP/logs/debug/offload_receiver_after.txt
+Features for h300-eth0:
+rx-checksumming: on
+tx-checksumming: off
+	tx-checksum-ipv4: off [fixed]
+	tx-checksum-ip-generic: off
+	tx-checksum-ipv6: off [fixed]
+	tx-checksum-fcoe-crc: off [fixed]
+	tx-checksum-sctp: off
+scatter-gather: on
+	tx-scatter-gather: on
+	tx-scatter-gather-fraglist: on
+tcp-segmentation-offload: off
+	tx-tcp-segmentation: off
+	tx-tcp-ecn-segmentation: off
+	tx-tcp-mangleid-segmentation: off
+	tx-tcp6-segmentation: off
+	tx-tcp-accecn-segmentation: off
+generic-segmentation-offload: off
+generic-receive-offload: off
+large-receive-offload: off [fixed]
+rx-vlan-offload: on
+tx-vlan-offload: on
+ntuple-filters: off [fixed]
+receive-hashing: off [fixed]
+highdma: on
+rx-vlan-filter: off [fixed]
+vlan-challenged: off [fixed]
+tx-gso-robust: off [fixed]
+tx-fcoe-segmentation: off [fixed]
+tx-gre-segmentation: on
+tx-gre-csum-segmentation: on
+tx-ipxip4-segmentation: on
+tx-ipxip6-segmentation: on
+tx-udp_tnl-segmentation: on
+tx-udp_tnl-csum-segmentation: on
+tx-gso-partial: off [fixed]
+tx-tunnel-remcsum-segmentation: off [fixed]
+tx-sctp-segmentation: on
+tx-esp-segmentation: off [fixed]
+tx-udp-segmentation: off [requested on]
+tx-gso-list: on
+tx-nocache-copy: off
+loopback: off [fixed]
+rx-fcs: off [fixed]
+rx-all: off [fixed]
+tx-vlan-stag-hw-insert: on
+rx-vlan-stag-hw-parse: on
+rx-vlan-stag-filter: off [fixed]
+l2-fwd-offload: off [fixed]
+hw-tc-offload: off [fixed]
+esp-hw-offload: off [fixed]
+esp-tx-csum-hw-offload: off [fixed]
+rx-udp_tunnel-port-offload: off [fixed]
+tls-hw-tx-offload: off [fixed]
+tls-hw-rx-offload: off [fixed]
+rx-gro-hw: off [fixed]
+tls-hw-record: off [fixed]
+rx-gro-list: off
+macsec-hw-offload: off [fixed]
+rx-udp-gro-forwarding: off
+hsr-tag-ins-offload: off [fixed]
+hsr-tag-rm-offload: off [fixed]
+hsr-fwd-offload: off [fixed]
+hsr-dup-offload: off [fixed]
+mininet> h300 ss -lntp
+State Recv-Q Send-Q Local Address:Port Peer Address:PortProcess
+mininet> h300 timeout 90s iperf3 -s -1 -p 5201 > /work/RESEARCH_ECMP/logs/debug/server_after_offload.txt 2>&1 &
+mininet> sh sleep 1
+mininet> h300 ss -lntp
+State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess
+LISTEN 0      4096               *:5201            *:*    users:(("iperf3",pid=1195,fd=3))
+mininet> h000 timeout -s INT 30s tcpdump -l -i h000-eth0 -nn -vv 'tcp port 5201 or udp port 5201' > /work/RESEARCH_ECMP/logs/debug/sender_after_offload.txt 2>&1 &
+mininet> h300 timeout -s INT 30s tcpdump -l -i h300-eth0 -nn -vv 'tcp port 5201 or udp port 5201' > /work/RESEARCH_ECMP/logs/debug/receiver_after_offload.txt 2>&1 &
+mininet> sh sleep 1
+mininet> h000 timeout 12s iperf3 -c 10.3.0.2 -u -b 1M -t 3 -p 5201 --connect-timeout 4000 --cport 41011 2>&1 | tee /work/RESEARCH_ECMP/logs/debug/client_after_offload.txt
+Connecting to host 10.3.0.2, port 5201
+[  5] local 10.0.0.2 port 41011 connected to 10.3.0.2 port 5201
+[ ID] Interval           Transfer     Bitrate         Total Datagrams
+[  5]   0.00-1.00   sec   123 KBytes  1.01 Mbits/sec  87  
+[  5]   1.00-2.00   sec   122 KBytes   996 Kbits/sec  86  
+[  5]   2.00-3.00   sec   122 KBytes   996 Kbits/sec  86  
+- - - - - - - - - - - - - - - - - - - - - - - - -
+[ ID] Interval           Transfer     Bitrate         Jitter    Lost/Total Datagrams
+[  5]   0.00-3.00   sec   366 KBytes  1.00 Mbits/sec  0.000 ms  0/259 (0%)  sender
+[  5]   0.00-3.05   sec   366 KBytes   984 Kbits/sec  1.185 ms  0/259 (0%)  receiver
+
+iperf Done.
+mininet> sh sleep 30
+mininet> sh cat /work/RESEARCH_ECMP/logs/debug/client_after_offload.txt
+Connecting to host 10.3.0.2, port 5201
+[  5] local 10.0.0.2 port 41011 connected to 10.3.0.2 port 5201
+[ ID] Interval           Transfer     Bitrate         Total Datagrams
+[  5]   0.00-1.00   sec   123 KBytes  1.01 Mbits/sec  87  
+[  5]   1.00-2.00   sec   122 KBytes   996 Kbits/sec  86  
+[  5]   2.00-3.00   sec   122 KBytes   996 Kbits/sec  86  
+- - - - - - - - - - - - - - - - - - - - - - - - -
+[ ID] Interval           Transfer     Bitrate         Jitter    Lost/Total Datagrams
+[  5]   0.00-3.00   sec   366 KBytes  1.00 Mbits/sec  0.000 ms  0/259 (0%)  sender
+[  5]   0.00-3.05   sec   366 KBytes   984 Kbits/sec  1.185 ms  0/259 (0%)  receiver
+
+iperf Done.
+mininet> sh cat /work/RESEARCH_ECMP/logs/debug/server_after_offload.txt
+-----------------------------------------------------------
+Server listening on 5201
+-----------------------------------------------------------
+Accepted connection from 10.0.0.2, port 38286
+[  5] local 10.3.0.2 port 5201 connected to 10.0.0.2 port 41011
+[ ID] Interval           Transfer     Bitrate         Jitter    Lost/Total Datagrams
+[  5]   0.00-1.00   sec   117 KBytes   961 Kbits/sec  2.140 ms  0/83 (0%)  
+[  5]   1.00-2.00   sec   122 KBytes   996 Kbits/sec  0.906 ms  0/86 (0%)  
+[  5]   2.00-3.00   sec   122 KBytes   996 Kbits/sec  1.208 ms  0/86 (0%)  
+[  5]   3.00-3.05   sec  5.66 KBytes   922 Kbits/sec  1.185 ms  0/4 (0%)  
+- - - - - - - - - - - - - - - - - - - - - - - - -
+[ ID] Interval           Transfer     Bitrate         Jitter    Lost/Total Datagrams
+[  5]   0.00-3.05   sec   366 KBytes   984 Kbits/sec  1.185 ms  0/259 (0%)  receiver
+mininet> sh head -n 30 /work/RESEARCH_ECMP/logs/debug/sender_after_offload.txt
+tcpdump: listening on h000-eth0, link-type EN10MB (Ethernet), snapshot length 262144 bytes
+08:26:23.078914 IP (tos 0x0, ttl 64, id 1656, offset 0, flags [DF], proto TCP (6), length 60)
+    10.0.0.2.38286 > 10.3.0.2.5201: Flags [S], cksum 0x5710 (correct), seq 3501356045, win 64240, options [mss 1460,sackOK,TS val 1433509348 ecr 0,nop,wscale 10], length 0
+08:26:23.085460 IP (tos 0x0, ttl 64, id 0, offset 0, flags [DF], proto TCP (6), length 60)
+    10.3.0.2.5201 > 10.0.0.2.38286: Flags [S.], cksum 0x7882 (correct), seq 2455313052, ack 3501356046, win 65160, options [mss 1460,sackOK,TS val 265428509 ecr 1433509348,nop,wscale 10], length 0
+08:26:23.085503 IP (tos 0x0, ttl 64, id 1657, offset 0, flags [DF], proto TCP (6), length 52)
+    10.0.0.2.38286 > 10.3.0.2.5201: Flags [.], cksum 0xa595 (correct), seq 1, ack 1, win 63, options [nop,nop,TS val 1433509354 ecr 265428509], length 0
+08:26:23.085599 IP (tos 0x0, ttl 64, id 1658, offset 0, flags [DF], proto TCP (6), length 89)
+    10.0.0.2.38286 > 10.3.0.2.5201: Flags [P.], cksum 0xf336 (correct), seq 1:38, ack 1, win 63, options [nop,nop,TS val 1433509354 ecr 265428509], length 37
+08:26:23.090958 IP (tos 0x0, ttl 64, id 55533, offset 0, flags [DF], proto TCP (6), length 52)
+    10.3.0.2.5201 > 10.0.0.2.38286: Flags [.], cksum 0xa569 (correct), seq 1, ack 38, win 64, options [nop,nop,TS val 265428515 ecr 1433509354], length 0
+08:26:23.090971 IP (tos 0x0, ttl 64, id 55534, offset 0, flags [DF], proto TCP (6), length 53)
+    10.3.0.2.5201 > 10.0.0.2.38286: Flags [P.], cksum 0x9c60 (correct), seq 1:2, ack 38, win 64, options [nop,nop,TS val 265428515 ecr 1433509354], length 1
+08:26:23.091003 IP (tos 0x0, ttl 64, id 1659, offset 0, flags [DF], proto TCP (6), length 52)
+    10.0.0.2.38286 > 10.3.0.2.5201: Flags [.], cksum 0xa563 (correct), seq 38, ack 2, win 63, options [nop,nop,TS val 1433509360 ecr 265428515], length 0
+08:26:23.091112 IP (tos 0x0, ttl 64, id 1660, offset 0, flags [DF], proto TCP (6), length 56)
+    10.0.0.2.38286 > 10.3.0.2.5201: Flags [P.], cksum 0xa4e2 (correct), seq 38:42, ack 2, win 63, options [nop,nop,TS val 1433509360 ecr 265428515], length 4
+08:26:23.143747 IP (tos 0x0, ttl 64, id 55535, offset 0, flags [DF], proto TCP (6), length 52)
+    10.3.0.2.5201 > 10.0.0.2.38286: Flags [.], cksum 0xa529 (correct), seq 2, ack 42, win 64, options [nop,nop,TS val 265428568 ecr 1433509360], length 0
+08:26:23.143760 IP (tos 0x0, ttl 64, id 1661, offset 0, flags [DF], proto TCP (6), length 169)
+    10.0.0.2.38286 > 10.3.0.2.5201: Flags [P.], cksum 0xb14e (correct), seq 42:159, ack 2, win 63, options [nop,nop,TS val 1433509413 ecr 265428568], length 117
+08:26:23.147933 IP (tos 0x0, ttl 64, id 55536, offset 0, flags [DF], proto TCP (6), length 52)
+    10.3.0.2.5201 > 10.0.0.2.38286: Flags [.], cksum 0xa47b (correct), seq 2, ack 159, win 64, options [nop,nop,TS val 265428572 ecr 1433509413], length 0
+08:26:23.147942 IP (tos 0x0, ttl 64, id 55537, offset 0, flags [DF], proto TCP (6), length 53)
+    10.3.0.2.5201 > 10.0.0.2.38286: Flags [P.], cksum 0x9a72 (correct), seq 2:3, ack 159, win 64, options [nop,nop,TS val 265428572 ecr 1433509413], length 1
+08:26:23.148093 IP (tos 0x0, ttl 64, id 46425, offset 0, flags [DF], proto UDP (17), length 32)
+    10.0.0.2.41011 > 10.3.0.2.5201: [udp sum ok] UDP, length 4
+08:26:23.152863 IP (tos 0x0, ttl 64, id 24170, offset 0, flags [DF], proto UDP (17), length 32)
+    10.3.0.2.5201 > 10.0.0.2.41011: [udp sum ok] UDP, length 4
+08:26:23.189688 IP (tos 0x0, ttl 64, id 1662, offset 0, flags [DF], proto TCP (6), length 52)
+mininet> sh head -n 30 /work/RESEARCH_ECMP/logs/debug/receiver_after_offload.txt
+tcpdump: listening on h300-eth0, link-type EN10MB (Ethernet), snapshot length 262144 bytes
+08:26:23.083049 IP (tos 0x0, ttl 64, id 1656, offset 0, flags [DF], proto TCP (6), length 60)
+    10.0.0.2.38286 > 10.3.0.2.5201: Flags [S], cksum 0x5710 (correct), seq 3501356045, win 64240, options [mss 1460,sackOK,TS val 1433509348 ecr 0,nop,wscale 10], length 0
+08:26:23.083120 IP (tos 0x0, ttl 64, id 0, offset 0, flags [DF], proto TCP (6), length 60)
+    10.3.0.2.5201 > 10.0.0.2.38286: Flags [S.], cksum 0x7882 (correct), seq 2455313052, ack 3501356046, win 65160, options [mss 1460,sackOK,TS val 265428509 ecr 1433509348,nop,wscale 10], length 0
+08:26:23.088069 IP (tos 0x0, ttl 64, id 1657, offset 0, flags [DF], proto TCP (6), length 52)
+    10.0.0.2.38286 > 10.3.0.2.5201: Flags [.], cksum 0xa595 (correct), seq 1, ack 1, win 63, options [nop,nop,TS val 1433509354 ecr 265428509], length 0
+08:26:23.089048 IP (tos 0x0, ttl 64, id 1658, offset 0, flags [DF], proto TCP (6), length 89)
+    10.0.0.2.38286 > 10.3.0.2.5201: Flags [P.], cksum 0xf336 (correct), seq 1:38, ack 1, win 63, options [nop,nop,TS val 1433509354 ecr 265428509], length 37
+08:26:23.089084 IP (tos 0x0, ttl 64, id 55533, offset 0, flags [DF], proto TCP (6), length 52)
+    10.3.0.2.5201 > 10.0.0.2.38286: Flags [.], cksum 0xa569 (correct), seq 1, ack 38, win 64, options [nop,nop,TS val 265428515 ecr 1433509354], length 0
+08:26:23.089140 IP (tos 0x0, ttl 64, id 55534, offset 0, flags [DF], proto TCP (6), length 53)
+    10.3.0.2.5201 > 10.0.0.2.38286: Flags [P.], cksum 0x9c60 (correct), seq 1:2, ack 38, win 64, options [nop,nop,TS val 265428515 ecr 1433509354], length 1
+08:26:23.094614 IP (tos 0x0, ttl 64, id 1659, offset 0, flags [DF], proto TCP (6), length 52)
+    10.0.0.2.38286 > 10.3.0.2.5201: Flags [.], cksum 0xa563 (correct), seq 38, ack 2, win 63, options [nop,nop,TS val 1433509360 ecr 265428515], length 0
+08:26:23.095315 IP (tos 0x0, ttl 64, id 1660, offset 0, flags [DF], proto TCP (6), length 56)
+    10.0.0.2.38286 > 10.3.0.2.5201: Flags [P.], cksum 0xa4e2 (correct), seq 38:42, ack 2, win 63, options [nop,nop,TS val 1433509360 ecr 265428515], length 4
+08:26:23.141682 IP (tos 0x0, ttl 64, id 55535, offset 0, flags [DF], proto TCP (6), length 52)
+    10.3.0.2.5201 > 10.0.0.2.38286: Flags [.], cksum 0xa529 (correct), seq 2, ack 42, win 64, options [nop,nop,TS val 265428568 ecr 1433509360], length 0
+08:26:23.146013 IP (tos 0x0, ttl 64, id 1661, offset 0, flags [DF], proto TCP (6), length 169)
+    10.0.0.2.38286 > 10.3.0.2.5201: Flags [P.], cksum 0xb14e (correct), seq 42:159, ack 2, win 63, options [nop,nop,TS val 1433509413 ecr 265428568], length 117
+08:26:23.146055 IP (tos 0x0, ttl 64, id 55536, offset 0, flags [DF], proto TCP (6), length 52)
+    10.3.0.2.5201 > 10.0.0.2.38286: Flags [.], cksum 0xa47b (correct), seq 2, ack 159, win 64, options [nop,nop,TS val 265428572 ecr 1433509413], length 0
+08:26:23.146177 IP (tos 0x0, ttl 64, id 55537, offset 0, flags [DF], proto TCP (6), length 53)
+    10.3.0.2.5201 > 10.0.0.2.38286: Flags [P.], cksum 0x9a72 (correct), seq 2:3, ack 159, win 64, options [nop,nop,TS val 265428572 ecr 1433509413], length 1
+08:26:23.150863 IP (tos 0x0, ttl 64, id 46425, offset 0, flags [DF], proto UDP (17), length 32)
+    10.0.0.2.41011 > 10.3.0.2.5201: [udp sum ok] UDP, length 4
+08:26:23.150999 IP (tos 0x0, ttl 64, id 24170, offset 0, flags [DF], proto UDP (17), length 32)
+    10.3.0.2.5201 > 10.0.0.2.41011: [udp sum ok] UDP, length 4
+08:26:23.193082 IP (tos 0x0, ttl 64, id 1662, offset 0, flags [DF], proto TCP (6), length 52)
+mininet> sh clear
+[H[2J[3Jmininet> h300 ss -lntp
+State Recv-Q Send-Q Local Address:Port Peer Address:PortProcess
+mininet> py exec(open('/work/RESEARCH_ECMP/research_ecmp_measure.py').read(), dict(net=net, __name__='__main__', MODE='hashcheck'))
+Saving to /work/RESEARCH_ECMP/results/hashcheck_20261212T083001500540Z
+OFPST_GROUP_DESC reply (OF1.5) (xid=0x2):
+ group_id=1,type=select,selection_method=hash,selection_method_param=7,fields(ip_src,ip_dst,tcp_src,tcp_dst,udp_src,udp_dst),bucket=bucket_id:0,actions=output:3,bucket=bucket_id:1,actions=output:4
+OFPST_GROUP_DESC reply (OF1.5) (xid=0x2):
+ group_id=1,type=select,selection_method=hash,selection_method_param=5,fields(ip_src,ip_dst,tcp_src,tcp_dst,udp_src,udp_dst),bucket=bucket_id:0,actions=output:3,bucket=bucket_id:1,actions=output:4
+OFPST_GROUP_DESC reply (OF1.5) (xid=0x2):
+ group_id=1,type=select,selection_method=hash,selection_method_param=6,fields(ip_src,ip_dst,tcp_src,tcp_dst,udp_src,udp_dst),bucket=bucket_id:0,actions=output:3,bucket=bucket_id:1,actions=output:4
+hashcheck N=1 trial=1 ports=41001 TX shares=[0.4, 0.0, 99.6, 0.0] busiest=c10 99.60% sender=1.002 receiver=0.979 Mb/s loss=0.000% 
+hashcheck N=1 trial=2 ports=41002 TX shares=[0.0, 0.0, 99.6, 0.4] busiest=c10 99.60% sender=1.002 receiver=0.986 Mb/s loss=0.000% 
+hashcheck N=1 trial=3 ports=41003 TX shares=[0.4, 99.6, 0.0, 0.0] busiest=c01 99.60% sender=1.002 receiver=0.986 Mb/s loss=0.000% 
+hashcheck N=1 trial=4 ports=41004 TX shares=[100.0, 0.0, 0.0, 0.0] busiest=c00 100.00% sender=1.002 receiver=0.986 Mb/s loss=0.000% 
+hashcheck N=1 trial=5 ports=41005 TX shares=[0.0, 0.0, 0.4, 99.6] busiest=c11 99.60% sender=1.002 receiver=0.986 Mb/s loss=0.000% 
+hashcheck N=1 trial=6 ports=41006 TX shares=[0.0, 0.0, 0.0, 100.0] busiest=c11 100.00% sender=1.002 receiver=0.986 Mb/s loss=0.000% 
+hashcheck N=1 trial=7 ports=41007 TX shares=[0.0, 99.6, 0.4, 0.0] busiest=c01 99.60% sender=1.002 receiver=0.985 Mb/s loss=0.000% 
+hashcheck N=1 trial=8 ports=41008 TX shares=[100.0, 0.0, 0.0, 0.0] busiest=c00 100.00% sender=1.002 receiver=0.987 Mb/s loss=0.000% 
+Completed 8/8 trials. CSV: /work/RESEARCH_ECMP/results/hashcheck_20261212T083001500540Z/trials.csv
+Dominant uplinks observed: ['c00', 'c01', 'c10', 'c11']
+Review logs and warnings before starting full mode.
+mininet> py exec(open('/work/RESEARCH_ECMP/research_ecmp_measure.py').read(), dict(net=net, __name__='__main__', MODE='hashcheck'))[A[K
+[K[A[C[C[C[C[C[C[C[C[Cpy exec(open('/work/RESEARCH_ECMP/research_ecmp_measure.py').read(), dict(net=net, __name__='__main__', MODE='pilot'))
+Saving to /work/RESEARCH_ECMP/results/pilot_20261212T083557389853Z
+OFPST_GROUP_DESC reply (OF1.5) (xid=0x2):
+ group_id=1,type=select,selection_method=hash,selection_method_param=7,fields(ip_src,ip_dst,tcp_src,tcp_dst,udp_src,udp_dst),bucket=bucket_id:0,actions=output:3,bucket=bucket_id:1,actions=output:4
+OFPST_GROUP_DESC reply (OF1.5) (xid=0x2):
+ group_id=1,type=select,selection_method=hash,selection_method_param=5,fields(ip_src,ip_dst,tcp_src,tcp_dst,udp_src,udp_dst),bucket=bucket_id:0,actions=output:3,bucket=bucket_id:1,actions=output:4
+OFPST_GROUP_DESC reply (OF1.5) (xid=0x2):
+ group_id=1,type=select,selection_method=hash,selection_method_param=6,fields(ip_src,ip_dst,tcp_src,tcp_dst,udp_src,udp_dst),bucket=bucket_id:0,actions=output:3,bucket=bucket_id:1,actions=output:4
+pilot N=4 trial=1 ports=59454;58885;44319;51549 TX shares=[50.0, 0.0, 25.0, 25.0] busiest=c00 50.00% sender=31.999 receiver=31.770 Mb/s loss=0.653% 
+pilot N=32 trial=1 ports=49085;54323;60323;48425;39048;51809;37187;35692;50510;42302;50608;36625;50757;56185;40962;40213;35897;38954;46314;47670;54699;40187;35678;50978;51594;55303;36842;49195;55970;35397;33301;48605 TX shares=[15.62, 12.51, 25.0, 46.87] busiest=c11 46.87% sender=32.010 receiver=31.982 Mb/s loss=0.064% 
+Completed 2/2 trials. CSV: /work/RESEARCH_ECMP/results/pilot_20261212T083557389853Z/trials.csv
+Review logs and warnings before starting full mode.
+mininet> sh clear
+[H[2J[3Jmininet> sh cat /work/RESEARCH_ECMP/results/pilot_20261212T083557389853Z/trials.csv
+mode,N,trial,timestamp_utc,seconds_requested,per_flow_target_bps,aggregate_target_Mbps,source_ports,sender_interval_bytes,sender_interval_seconds,sender_Mbps,receiver_interval_bytes,receiver_interval_seconds,receiver_Mbps,receiver_lost_packets,receiver_reported_packets,receiver_loss_pct,c00_before,c00_after,c00_delta,c00_share_pct,c01_before,c01_after,c01_delta,c01_share_pct,c10_before,c10_after,c10_delta,c10_share_pct,c11_before,c11_after,c11_delta,c11_share_pct,total_delta_bytes,busiest_link,busiest_share_pct,max_mean_ratio,warnings,raw_folder
+pilot,4,1,2026-12-12T08:36:19.263866+00:00,20,8000000,32.0,59454;58885;44319;51549,79996800,20.000120997428894,31.99852641302878,79474800,20.012811861932278,31.769568633650884,435,66664,0.6525261010440417,787716,41917880,41130164,50.00106371885009,782244,784220,1976,0.002402181083169223,784688,21348528,20563840,24.99902198649726,1171820,21734418,20562598,24.99751211356948,82258578,c00,50.00106371885009,2.0000425487540037,,N04_trial01
+pilot,32,1,2026-12-12T08:36:42.059218+00:00,20,1000000,32.0,49085;54323;60323;48425;39048;51809;37187;35692;50510;42302;50608;36625;50757;56185;40962;40213;35897;38954;46314;47670;54699;40187;35678;50978;51594;55303;36842;49195;55970;35397;33301;48605,80025600,20.000122010707855,32.01004472158925,79974000,20.00454801088199,31.982327201392835,43,66688,0.06447936660268715,41917880,54849814,12931934,15.622068770867306,784220,11138093,10353873,12.507712771409613,21348528,42044342,20695814,25.001011416937203,21734418,60532704,38798286,46.869207040785874,82779907,c11,46.869207040785874,1.874768281631435,,N32_trial01
+mininet> h300 ss -lntp
+State Recv-Q Send-Q Local Address:Port Peer Address:PortProcess
+mininet> h000 ethtool -k h000-eth0 | grep -E 'tx-checksumming:|tcp-segmentation-offload:|generic-segmentation-offload:|generic-receive-offload:'
+tx-checksumming: off
+tcp-segmentation-offload: off
+generic-segmentation-offload: off
+generic-receive-offload: off
+mininet> h300 ethtool -k h300-eth0 | grep -E 'tx-checksumming:|tcp-segmentation-offload:|generic-segmentation-offload:|generic-receive-offload:'
+tx-checksumming: off
+tcp-segmentation-offload: off
+generic-segmentation-offload: off
+generic-receive-offload: off
+mininet> sh date -u
+Sat Dec 12 08:40:45 UTC 2026
+mininet> py exec(open('/work/RESEARCH_ECMP/research_ecmp_measure.py').read(), dict(net=net, __name__='__main__', MODE='full'))
+Saving to /work/RESEARCH_ECMP/results/full_20261212T084051708584Z
+OFPST_GROUP_DESC reply (OF1.5) (xid=0x2):
+ group_id=1,type=select,selection_method=hash,selection_method_param=7,fields(ip_src,ip_dst,tcp_src,tcp_dst,udp_src,udp_dst),bucket=bucket_id:0,actions=output:3,bucket=bucket_id:1,actions=output:4
+OFPST_GROUP_DESC reply (OF1.5) (xid=0x2):
+ group_id=1,type=select,selection_method=hash,selection_method_param=5,fields(ip_src,ip_dst,tcp_src,tcp_dst,udp_src,udp_dst),bucket=bucket_id:0,actions=output:3,bucket=bucket_id:1,actions=output:4
+OFPST_GROUP_DESC reply (OF1.5) (xid=0x2):
+ group_id=1,type=select,selection_method=hash,selection_method_param=6,fields(ip_src,ip_dst,tcp_src,tcp_dst,udp_src,udp_dst),bucket=bucket_id:0,actions=output:3,bucket=bucket_id:1,actions=output:4
+full N=4 trial=2 ports=46473;49446;42714;39297 TX shares=[0.0, 25.0, 50.0, 25.0] busiest=c10 50.00% sender=31.998 receiver=31.942 Mb/s loss=0.057% 
+full N=8 trial=7 ports=51858;39752;51849;37936;55819;37657;57217;52183 TX shares=[25.0, 0.0, 0.0, 75.0] busiest=c11 75.00% sender=31.999 receiver=31.877 Mb/s loss=0.353% 
+full N=8 trial=10 ports=33667;49068;34000;59984;54331;34930;49383;34480 TX shares=[0.0, 25.0, 0.0, 75.0] busiest=c11 75.00% sender=31.998 receiver=31.990 Mb/s loss=0.000% 
+full N=32 trial=8 ports=58449;60393;45269;41853;46187;33823;41636;49330;40804;58667;58994;38191;45503;52268;35877;59014;44190;39549;57998;36707;33410;52322;43740;47877;45332;43520;52160;50175;34285;48631;35927;32988 TX shares=[18.75, 21.87, 31.25, 28.13] busiest=c10 31.25% sender=32.010 receiver=31.998 Mb/s loss=0.004% 
+full N=8 trial=3 ports=49260;55375;37034;53283;43671;50171;51953;58997 TX shares=[0.0, 12.5, 37.5, 50.0] busiest=c11 50.00% sender=31.998 receiver=31.861 Mb/s loss=0.386% 
+full N=16 trial=8 ports=45749;38599;56537;42121;46152;36480;42629;54814;42879;35246;53333;44328;53821;47491;34651;55723 TX shares=[37.5, 12.5, 37.5, 12.5] busiest=c00 37.50% sender=32.002 receiver=31.993 Mb/s loss=0.000% 
+full N=32 trial=7 ports=51926;47632;58748;46473;48461;37413;39593;41400;36654;52934;53645;36988;59069;51929;37820;54083;56068;36466;42067;60455;49392;54242;40066;48465;33541;45988;43299;56262;45622;57225;42185;50743 TX shares=[18.76, 12.5, 46.87, 21.87] busiest=c10 46.87% sender=32.010 receiver=32.003 Mb/s loss=0.000% 
+full N=32 trial=6 ports=43734;44133;41452;43524;56257;55539;40990;51493;55339;57730;48524;50874;35457;47071;38433;59462;36621;59383;58954;40537;52100;49218;37814;45679;52099;37245;37563;49976;58912;34471;35649;33441 TX shares=[28.13, 34.37, 25.0, 12.5] busiest=c01 34.37% sender=32.010 receiver=32.003 Mb/s loss=0.000% 
+full N=4 trial=1 ports=43821;44227;35864;43484 TX shares=[50.0, 25.0, 25.0, 0.0] busiest=c00 50.00% sender=31.998 receiver=31.947 Mb/s loss=0.000% 
+full N=8 trial=1 ports=34618;33908;40984;43183;39416;43794;54604;51526 TX shares=[0.0, 25.0, 12.5, 62.5] busiest=c11 62.50% sender=31.998 receiver=31.957 Mb/s loss=0.000% 
+full N=16 trial=6 ports=53614;60001;47673;44629;35117;37346;41813;57598;47167;42235;43509;51494;38648;50587;43950;36113 TX shares=[6.25, 25.0, 18.75, 50.0] busiest=c11 50.00% sender=32.002 receiver=31.994 Mb/s loss=0.000% 
+full N=16 trial=2 ports=57656;53338;42146;59120;60575;55397;55748;42081;52922;41869;54490;44984;49674;51826;38862;40753 TX shares=[37.5, 12.5, 37.5, 12.5] busiest=c00 37.50% sender=32.002 receiver=31.996 Mb/s loss=0.000% 
+full N=32 trial=5 ports=33401;39830;55145;44892;54273;41779;57808;40704;37812;33945;56022;48008;48504;58514;37841;60332;33340;35483;60150;34212;44480;50588;48068;33352;53222;59653;46074;58609;53418;37772;51509;48044 TX shares=[34.38, 34.37, 15.62, 15.62] busiest=c00 34.38% sender=32.010 receiver=32.001 Mb/s loss=0.000% 
+full N=4 trial=3 ports=34436;50951;53549;50485 TX shares=[25.0, 25.0, 25.0, 25.0] busiest=c10 25.00% sender=32.000 receiver=31.907 Mb/s loss=0.123% 
+full N=16 trial=7 ports=56682;52562;42611;36360;41735;56193;40788;52560;45009;45749;57684;42699;33311;58433;36377;50016 TX shares=[12.5, 18.75, 31.25, 37.5] busiest=c11 37.50% sender=32.002 receiver=31.992 Mb/s loss=0.000% 
+full N=32 trial=9 ports=50134;48658;49114;60021;50354;40956;59335;41258;49196;49051;53347;34438;33804;60051;49621;58954;54228;40495;47742;38758;57979;52363;49773;45499;52942;59769;49189;52173;50534;36566;40967;57028 TX shares=[25.0, 15.62, 25.01, 34.37] busiest=c11 34.37% sender=32.010 receiver=31.984 Mb/s loss=0.057% 
+full N=4 trial=10 ports=44204;38681;34968;46760 TX shares=[25.0, 25.0, 25.0, 25.0] busiest=c11 25.00% sender=31.998 receiver=31.935 Mb/s loss=0.000% 
+full N=32 trial=2 ports=35212;55511;52233;54655;44452;58884;58912;50444;44205;55782;51193;46210;60472;42030;47478;56072;41715;51162;52283;44900;58607;56157;53443;56700;35432;42825;40002;56955;35287;35952;41835;57610 TX shares=[12.5, 50.0, 15.63, 21.87] busiest=c01 50.00% sender=32.010 receiver=32.000 Mb/s loss=0.000% 
+full N=8 trial=6 ports=58076;43468;57265;36895;54141;48325;43614;43693 TX shares=[37.5, 25.0, 25.0, 12.5] busiest=c00 37.50% sender=31.998 receiver=31.947 Mb/s loss=0.113% 
+full N=4 trial=4 ports=37918;41702;34434;44738 TX shares=[0.0, 50.0, 0.0, 50.0] busiest=c11 50.00% sender=31.998 receiver=31.817 Mb/s loss=0.395% 
+full N=8 trial=4 ports=57255;53539;46843;43743;39440;54172;59331;41250 TX shares=[25.0, 37.5, 25.0, 12.5] busiest=c01 37.50% sender=31.999 receiver=31.980 Mb/s loss=0.000% 
+full N=32 trial=4 ports=51847;52045;58460;39892;49094;60210;42105;46299;34304;41676;40548;38941;33743;58302;51124;55243;42189;50237;46400;38981;34459;51164;55347;42770;47498;40673;59327;41378;47235;46690;40249;52167 TX shares=[37.5, 15.63, 28.12, 18.75] busiest=c00 37.50% sender=32.010 receiver=32.003 Mb/s loss=0.000% 
+full N=16 trial=3 ports=60483;59401;49209;53714;44427;59048;54059;57924;42378;38134;34989;41801;35187;55124;40664;52378 TX shares=[50.0, 18.75, 25.0, 6.25] busiest=c00 50.00% sender=32.002 receiver=31.996 Mb/s loss=0.000% 
+full N=8 trial=2 ports=60854;44087;38640;50300;54792;50951;52038;34997 TX shares=[25.0, 0.0, 12.5, 62.5] busiest=c11 62.50% sender=31.998 receiver=31.984 Mb/s loss=0.000% 
+full N=16 trial=5 ports=51691;37693;48145;51037;47510;33170;37602;34985;58171;49028;43524;57053;40225;48900;49014;51120 TX shares=[25.0, 18.75, 31.25, 25.0] busiest=c10 31.25% sender=32.002 receiver=31.996 Mb/s loss=0.000% 
+full N=8 trial=8 ports=53070;56448;34397;36855;34472;50710;37823;36781 TX shares=[12.5, 12.5, 62.5, 12.5] busiest=c10 62.50% sender=31.998 receiver=31.987 Mb/s loss=0.000% 
+full N=16 trial=10 ports=36674;53219;45075;57741;53214;42830;46956;33654;38061;58336;42634;59170;56742;33336;34968;41907 TX shares=[12.5, 31.25, 31.25, 25.0] busiest=c10 31.25% sender=32.002 receiver=31.994 Mb/s loss=0.000% 
+full N=4 trial=5 ports=47668;51358;51087;45473 TX shares=[25.0, 50.0, 0.0, 25.0] busiest=c01 50.00% sender=31.998 receiver=31.945 Mb/s loss=0.003% 
+full N=4 trial=7 ports=54768;56103;51067;33000 TX shares=[0.0, 25.0, 50.0, 25.0] busiest=c10 50.00% sender=31.998 receiver=31.938 Mb/s loss=0.027% 
+full N=4 trial=8 ports=56542;50006;47150;33649 TX shares=[50.0, 50.0, 0.0, 0.0] busiest=c01 50.00% sender=31.998 receiver=31.947 Mb/s loss=0.000% 
+full N=16 trial=9 ports=41901;50763;39135;43798;34828;47426;54115;60263;59351;46519;57223;46221;50711;58831;58592;50115 TX shares=[31.25, 18.75, 25.0, 25.0] busiest=c00 31.25% sender=32.002 receiver=31.993 Mb/s loss=0.000% 
+full N=32 trial=3 ports=40554;55436;59023;39093;40956;50201;35089;55143;34846;54853;54806;47899;55761;35739;44446;60449;40095;39291;48110;51655;59229;46620;55447;47159;44494;34309;50621;55027;55628;48277;51536;38392 TX shares=[37.5, 9.37, 18.75, 34.37] busiest=c00 37.50% sender=32.010 receiver=32.002 Mb/s loss=0.000% 
+full N=32 trial=1 ports=34136;53760;42578;35885;52680;58601;49120;41062;53960;58727;57961;33458;44596;58456;56501;58472;49069;44365;44030;51921;38131;49480;55788;43377;45726;56630;42223;33690;57118;35067;37877;41332 TX shares=[21.87, 18.75, 25.0, 34.37] busiest=c11 34.37% sender=32.010 receiver=31.970 Mb/s loss=0.100% 
+full N=4 trial=9 ports=43595;40583;46258;39042 TX shares=[75.0, 25.0, 0.0, 0.0] busiest=c00 75.00% sender=31.999 receiver=31.943 Mb/s loss=0.000% 
+full N=16 trial=1 ports=60669;42320;47014;50449;46485;45244;40821;39570;49438;46961;53725;56907;59170;34968;50305;58721 TX shares=[18.75, 31.25, 18.75, 31.25] busiest=c01 31.25% sender=32.002 receiver=31.995 Mb/s loss=0.000% 
+full N=8 trial=5 ports=32892;50775;36618;60279;39800;40349;49024;39840 TX shares=[25.0, 0.0, 37.5, 37.5] busiest=c11 37.50% sender=31.998 receiver=31.989 Mb/s loss=0.000% 
+full N=16 trial=4 ports=48543;50512;52393;51963;51414;45932;60639;40148;44446;55190;59718;54159;49661;36516;58356;58408 TX shares=[43.75, 18.75, 25.0, 12.5] busiest=c00 43.75% sender=32.002 receiver=31.996 Mb/s loss=0.000% 
+full N=4 trial=6 ports=33158;57089;38176;34840 TX shares=[25.0, 0.0, 0.0, 75.0] busiest=c11 75.00% sender=31.998 receiver=31.952 Mb/s loss=0.000% 
+full N=8 trial=9 ports=36674;34777;57309;52355;38463;34476;37063;41207 TX shares=[0.0, 12.5, 50.0, 37.5] busiest=c10 50.00% sender=31.999 receiver=31.989 Mb/s loss=0.005% 
+full N=32 trial=10 ports=44639;46647;41242;41618;48478;42100;40519;54293;42461;59926;51281;53598;55645;53411;48309;52251;60322;54344;39846;52725;47661;57403;53792;44614;56560;43977;37121;52508;42723;33701;51854;40734 TX shares=[31.25, 21.87, 40.62, 6.25] busiest=c10 40.62% sender=32.010 receiver=32.001 Mb/s loss=0.000% 
+Completed 40/40 trials. CSV: /work/RESEARCH_ECMP/results/full_20261212T084051708584Z/trials.csv
+mininet> sh date -u
+Sat Dec 12 08:56:24 UTC 2026
+mininet> sh ls -lht /work/RESEARCH_ECMP/results
+total 0
+drwxr-xr-x 1 root root 512 Dec 12 08:55 full_20261212T084051708584Z
+drwxr-xr-x 1 root root 512 Dec 12 08:36 pilot_20261212T083557389853Z
+drwxr-xr-x 1 root root 512 Dec 12 08:30 hashcheck_20261212T083001500540Z
+drwxr-xr-x 1 root root 512 Dec 12 08:11 pilot_20261212T081043866025Z
+drwxr-xr-x 1 root root 512 Dec 12 08:10 hashcheck_20261212T080955237560Z
+mininet> sh find /work/RESEARCH_ECMP/results -name trials.csv -exec wc -l {} \;
+41 /work/RESEARCH_ECMP/results/full_20261212T084051708584Z/trials.csv
+9 /work/RESEARCH_ECMP/results/hashcheck_20261212T083001500540Z/trials.csv
+3 /work/RESEARCH_ECMP/results/pilot_20261212T083557389853Z/trials.csv
+mininet> sh tar -czf /work/RESEARCH_ECMP_Final.tar.gz -C /work RESEARCH_ECMP
+mininet> sh ls -lh /work/RESEARCH_ECMP_Final.tar.gz
+-rw-r--r-- 1 root root 776K Dec 12 08:56 /work/RESEARCH_ECMP_Final.tar.gz
+mininet> 

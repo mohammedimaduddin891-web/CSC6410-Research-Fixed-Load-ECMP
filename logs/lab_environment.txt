@@ -1,0 +1,18 @@
+Sat Dec 12 08:06:49 UTC 2026
+CSC 6410 lab check — 2026-12-12 08:06  kernel 6.18.58.1-microsoft-standard-WSL2  Ubuntu 22.04.5 LTS
+  Open vSwitch datapath (Wk 2, 4)    kernel  → use --switch ovsk
+  Mininet                            
+  Open vSwitch                       2.17.12
+  tc netem (Wk 5)                    yes
+  TCP congestion control (Wk 5)      reno cubic
+  WireGuard in kernel (Wk 7)         yes
+  iperf3                             3.9
+  tshark / tcpdump                   yes
+  Python: requests, jsonschema, scapy yes
+2.3.0
+ovs-vsctl (Open vSwitch) 2.17.12
+DB Schema 8.3.0
+iperf 3.9 (cJSON 1.7.13)
+Linux f7f04cf6ad36 6.18.58.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026 x86_64
+Optional features available: CPU affinity setting, IPv6 flow label, SCTP, TCP congestion algorithm setting, sendfile / zerocopy, socket pacing, authentication
+MN_SWITCH=ovs,datapath=user
